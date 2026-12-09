@@ -8,7 +8,7 @@ Each step below is tagged with the criterion it covers. Before you start, read t
 - Spark: **filter invalid sensor values** (sentinels 999, negatives, >100 %), dedup by `event_id`, max with 2 conditions, group by hour.
 - HBase: **row-key design** `sensor#timestamp#event_id`, **zero-padded number + SingleColumnValueFilter `<`**, **new row copied from an existing one**, per-sensor **prefix scan**, **HBase-shell `.hb` script** fallback.
 
-**▶ Likely sheet wording ↔ K criteria: `TASK_SHEET_reconstructed.md`. ▶ Exact end-to-end steps (verified on VM): `RUNBOOK.md`.** This README = explanations.
+**▶ Likely sheet wording ↔ K criteria: `TASK_SHEET_reconstructed.md`. ▶ Exact end-to-end steps (verified on VM): `RUNBOOK.md`.** ▶ Twists (other columns, filters, keys…) with snippets: `VARIATIONS.md`. This README = explanations.
 
 Files: `commands.sh` (all console commands) · `spark/spark_job.py` · `hbase/hbase_job.py` · `hbase/hbase_job.hb` (shell fallback) · `sample_data/` (real generator output).
 

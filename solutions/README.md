@@ -5,7 +5,7 @@ Each README starts with **"NEW here"** = what only that solution shows. Everythi
 
 | Folder | Sheet | One-line identity |
 |---|---|---|
-| `prep_notes/` | 2026 (this year) | live generator, filter invalid values, QueryRecord new column, Avro+Parquet, rowkey design |
+| `prep_notes/` | 2026 (this year) | live generator, filter invalid values, QueryRecord new column, Avro+Parquet, rowkey design · **`VARIATIONS.md`** = 35 likely twists with snippets |
 | `delivery_center/` | 2022·2023·2024 (5×) | HDFS→local export script, route by filename, ORC, month prefix scan, duplicate row |
 | `2025_warsaw_locations/` | 2025 Wrona 1 | UnpackContent, SplitJson, EvaluateJsonPath, regex routing, Funnel, windows, latest per key |
 | `2025_nextbike/` | 2025 Wrona 2 | InvokeHTTP REST, `length()`, ReplaceText CSV line, ≥50 rows, occupancy buckets, is_full |
