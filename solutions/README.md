@@ -79,7 +79,7 @@ Each README starts with **"NEW here"** = what only that solution shows. Everythi
 |---|---|
 | create-or-replace, families, batch put | all `*_hbase.py` |
 | Java client instead of Python | `2020_uk_accidents/hbase/VehiclesHBase.java` |
-| HBase shell script only (no Python) | `prep_notes/hbase/sensors_hbase.hb` |
+| HBase shell script only (no Python) | `prep_notes/hbase/hbase_job.hb` |
 | row-key design explanation | `prep_notes`, `delivery_center` |
 | prefix scan (one sensor / month / line / order) | `prep_notes`, `delivery_center`, `2025_warsaw_locations`, `2022_olist` |
 | key range scan (`row_start`/`row_stop`) | `2024_retake_wifi_nasa` |

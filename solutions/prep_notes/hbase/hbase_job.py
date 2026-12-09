@@ -2,9 +2,9 @@
 
 Prereq on VM:
     hbase-daemon.sh start thrift          # once
-    hdfs dfs -cat /user/vagrant/sensors/raw/*.csv | head -200 > ~/sensors_sample.csv
+    hdfs dfs -cat /user/vagrant/sensors/raw/*.csv | head -200 > ~/sample.csv
 Run:
-    ~/venv/bin/python sensors_hbase.py ~/sensors_sample.csv 2>&1 | tee hbase_log.txt
+    ~/venv/bin/python hbase_job.py ~/sample.csv 2>&1 | tee hbase_log.txt
 
 Design (K3-1):
   table      sensor_measurements
@@ -82,7 +82,7 @@ def row_key(sensor: str, ts: str, event_id: str) -> bytes:
 
 
 def main() -> None:
-    src = sys.argv[1] if len(sys.argv) > 1 else "sensors_sample.csv"
+    src = sys.argv[1] if len(sys.argv) > 1 else "sample.csv"
     conn = happybase.Connection(HOST, port=PORT)
     conn.open()
 

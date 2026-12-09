@@ -22,7 +22,7 @@ Possible twists → where to look: Kelvin/°C→°F variant (README Task 1), fil
 
 ---
 ## Zadanie 2: Transformacja i analiza danych w Spark (12 pkt.)
-| # | Likely wording (PL) | K | Our implementation (`spark/sensors_spark.py`) |
+| # | Likely wording (PL) | K | Our implementation (`spark/spark_job.py`) |
 |---|---|---|---|
 | 1 | Wczytać **wszystkie pliki CSV** z katalogu raw w HDFS do jednego DataFrame. | K2-1 | `read.csv(raw/*.csv)` + `input_file_name()`, prints file count |
 | 2 | Sprawdzić schemat, **przekonwertować typy** (timestamp, liczby) i policzyć rekordy. | K2-2 | `printSchema()` before/after casts, `count()` |
@@ -39,7 +39,7 @@ Possible twists: other district/threshold (constants), group by day instead of h
 
 ---
 ## Zadanie 3: Składowanie i analiza danych w Apache HBase (11 pkt.)
-| # | Likely wording (PL) | K | Our implementation (`hbase/sensors_hbase.py`) |
+| # | Likely wording (PL) | K | Our implementation (`hbase/hbase_job.py`) |
 |---|---|---|---|
 | 1 | Zaprojektować tabelę dla pomiarów z **odpowiednim podziałem na rodziny kolumn** i **kluczem wiersza** (uzasadnić). | K3-1 | key `sensor#timestamp#event_id`; CF `m` measurements, `d` device; zero-padded battery |
 | 2 | **Utworzyć lub zastąpić** istniejącą tabelę. | K3-2 (2) | `delete_table(disable=True)` if exists → `create_table` |

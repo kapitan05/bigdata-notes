@@ -1,9 +1,9 @@
 """Zadanie 2 (2026-27): Spark analysis of sensor measurements.
 
 Run on VM:
-    spark-submit sensors_spark.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
+    spark-submit spark_job.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
 Arg 1 = HDFS base dir (raw CSVs are in <base>/raw). Default: /user/vagrant/sensors
-Local test: spark-submit sensors_spark.py file:///path/to/base
+Local test: spark-submit spark_job.py file:///path/to/base
 """
 
 import sys

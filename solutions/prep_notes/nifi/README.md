@@ -1,6 +1,6 @@
 # NiFi flow for 2026-27 sensors (exported from the working VM flow, 2026-12-07)
 
-`sensors_flow_definition.json` = process group `razantsau`: 12 processors, 15 connections, verified working
+`flow_definition.json` = process group `razantsau`: 12 processors, 15 connections, verified working
 (ListHDFS Files Only, QueryRecord CAST AS DOUBLE).
 
 Import at the exam (NiFi 1.28):

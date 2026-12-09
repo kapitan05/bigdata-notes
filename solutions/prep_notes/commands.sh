@@ -32,17 +32,17 @@ hdfs dfs -text "$(hdfs dfs -ls -C /user/vagrant/sensors/avro | tail -1)" | head 
 ./sensor_generator stop
 
 # ---------- task 2 ----------
-cp ~/notes/solutions/prep_notes/spark/sensors_spark.py ~/exam/2_spark/
+cp ~/notes/solutions/prep_notes/spark/spark_job.py ~/exam/2_spark/
 cd ~/exam/2_spark
-spark-submit sensors_spark.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
+spark-submit spark_job.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
 hdfs dfs -ls /user/vagrant/sensors/spark_clean_parquet
 
 # ---------- task 3 ----------
 hbase-daemon.sh start thrift
 cd ~/exam/3_hbase
-cp ~/notes/solutions/prep_notes/hbase/sensors_hbase.* .
-hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > sensors_sample.csv
-~/venv/bin/python sensors_hbase.py sensors_sample.csv 2>&1 | tee hbase_log.txt
+cp ~/notes/solutions/prep_notes/hbase/hbase_job.* .
+hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > sample.csv
+~/venv/bin/python hbase_job.py sample.csv 2>&1 | tee hbase_log.txt
 echo "scan 'sensor_measurements', {ROWPREFIXFILTER => 'S03#'}" | hbase shell -n   # screenshot; sensor = 'based on' line in hbase_log.txt
 
 # ---------- pack ----------

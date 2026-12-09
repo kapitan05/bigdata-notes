@@ -10,7 +10,7 @@ Each step below is tagged with the criterion it covers. Before you start, read t
 
 **▶ Likely sheet wording ↔ K criteria: `TASK_SHEET_reconstructed.md`. ▶ Exact end-to-end steps (verified on VM): `RUNBOOK.md`.** This README = explanations.
 
-Files: `commands.sh` (all console commands) · `spark/sensors_spark.py` · `hbase/sensors_hbase.py` · `hbase/sensors_hbase.hb` (shell fallback) · `sample_data/` (real generator output).
+Files: `commands.sh` (all console commands) · `spark/spark_job.py` · `hbase/hbase_job.py` · `hbase/hbase_job.hb` (shell fallback) · `sample_data/` (real generator output).
 
 ## 0. Generator facts (checked by running it)
 - It writes to **`$HOME/sensor_input/`**, one new file about every 5 s, named `measurements_<epochSec>-<nanos>-<pid>_<seq6>.csv`.
@@ -163,10 +163,10 @@ hdfs dfs -text "$(hdfs dfs -ls -C /user/vagrant/sensors/avro | tail -1)" | head 
 6. `./sensor_generator stop`
 
 ---
-## Task 2 · Spark (12 pkt): `spark/sensors_spark.py`
+## Task 2 · Spark (12 pkt): `spark/spark_job.py`
 ```bash
 cd ~/exam
-spark-submit ~/notes/solutions/prep_notes/spark/sensors_spark.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
+spark-submit ~/notes/solutions/prep_notes/spark/spark_job.py /user/vagrant/sensors 2>&1 | tee spark_log.txt
 grep -A30 "=====" spark_log.txt | less                  # result sections
 hdfs dfs -ls /user/vagrant/sensors/spark_clean_parquet   # 1 part file + _SUCCESS
 ```
@@ -193,13 +193,13 @@ Design (**K3-1**, justify this in the README or orally):
 **Python** (HappyBase, lab 5):
 ```bash
 hbase-daemon.sh start thrift            # not started by bigdata-start; check: ss -ltn | grep :9090
-hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > ~/exam/sensors_sample.csv
+hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > ~/exam/sample.csv
 python3 -m venv ~/venv && ~/venv/bin/pip install happybase     # offline: see 00_vm_access.md §5
-~/venv/bin/python ~/notes/solutions/prep_notes/hbase/sensors_hbase.py ~/exam/sensors_sample.csv 2>&1 | tee hbase_log.txt
+~/venv/bin/python ~/notes/solutions/prep_notes/hbase/hbase_job.py ~/exam/sample.csv 2>&1 | tee hbase_log.txt
 ```
 **No-Python fallback** (HBase shell):
 ```bash
-hbase shell -n ~/notes/solutions/prep_notes/hbase/sensors_hbase.hb 2>&1 | tee hbase_shell_log.txt
+hbase shell -n ~/notes/solutions/prep_notes/hbase/hbase_job.hb 2>&1 | tee hbase_shell_log.txt
 ```
 | Criterion | Code |
 |---|---|
@@ -214,7 +214,7 @@ hbase shell -n ~/notes/solutions/prep_notes/hbase/sensors_hbase.hb 2>&1 | tee hb
 ```
 exam/
   1_nifi/   commands.txt, IMIE_NAZWISKO_NRINDEKSU.xml (template), flow.json, nifi_flow.png, hdfs_ls.png, csv_content.png
-  2_spark/  sensors_spark.py, spark_log.txt, README.md (why each cleaning rule)
-  3_hbase/  sensors_hbase.py, hbase_log.txt, hbase_shell.png
+  2_spark/  spark_job.py, spark_log.txt, README.md (why each cleaning rule)
+  3_hbase/  hbase_job.py, hbase_log.txt, hbase_shell.png
   OSWIADCZENIE.txt  (if required)
 ```

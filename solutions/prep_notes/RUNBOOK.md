@@ -4,11 +4,11 @@ Exact order. `PC$` = uni PC (Windows PowerShell, pendrive `E:`), `VM$` = ssh ses
 Details/justifications per step → `README.md`. NiFi clicks → README "Task 1".
 
 ## 0 · Connect + copy files (2 min)
-**If the VM is your prepared one:** scripts are already in `~/notes/` (sensors_spark.py, sensors_hbase.py, sensors_hbase.hb, sensor_generator) → skip the scp lines, and in §1 use `cp ~/notes/sensors_spark.py ~/exam/2_spark/; cp ~/notes/sensors_hbase.* ~/exam/3_hbase/`.
+**If the VM is your prepared one:** scripts are already in `~/notes/` (spark_job.py, hbase_job.py, hbase_job.hb, sensor_generator) → skip the scp lines, and in §1 use `cp ~/notes/spark_job.py ~/exam/2_spark/; cp ~/notes/hbase_job.* ~/exam/3_hbase/`.
 ```powershell
 PC$ ssh vagrant@vl04.mini.pw.edu.pl                     # pw vagrant  (from home: ssh -J mini ...)
-PC$ scp E:\notes\solutions\prep_notes\spark\sensors_spark.py vagrant@vl04.mini.pw.edu.pl:~/
-PC$ scp E:\notes\solutions\prep_notes\hbase\sensors_hbase.* vagrant@vl04.mini.pw.edu.pl:~/
+PC$ scp E:\notes\solutions\prep_notes\spark\spark_job.py vagrant@vl04.mini.pw.edu.pl:~/
+PC$ scp E:\notes\solutions\prep_notes\hbase\hbase_job.* vagrant@vl04.mini.pw.edu.pl:~/
 PC$ scp E:\notes\solutions\prep_notes\sensor_generator vagrant@vl04.mini.pw.edu.pl:~/   # only if not on VM
 ```
 Browser: `http://vl04.mini.pw.edu.pl:9443/nifi` (from home: tunnel, see `00_vm_access.md`).
@@ -19,7 +19,7 @@ VM$ bigdata-status
 VM$ ss -ltn | grep -E ':(9443|9870|16010|8088)\b'    # all 4 must be listed; else: sudo bigdata-start
 VM$ hdfs dfsadmin -safemode get                       # OFF
 VM$ mkdir -p ~/exam/{1_nifi,2_spark,3_hbase} ~/nifi_errors
-VM$ mv ~/sensors_spark.py ~/exam/2_spark/; mv ~/sensors_hbase.* ~/exam/3_hbase/
+VM$ mv ~/spark_job.py ~/exam/2_spark/; mv ~/hbase_job.* ~/exam/3_hbase/
 VM$ mv ~/sensor_generator ~/exam/ 2>/dev/null; cd ~/exam && chmod +x sensor_generator
 VM$ nohup ./sensor_generator > generator.log 2>&1 &   # survives ssh disconnect
 VM$ ./sensor_generator status                         # "<pid> Running"  ("Stopped" = not started)
@@ -62,10 +62,10 @@ VM$ history > ~/exam/1_nifi/commands.txt          # "lista poleceń konsolowych"
 ```
 
 ## 5 · Spark (K2-1 … K2-9) – verified: ~1-2 min on YARN, exit 0
-Before: edit constants at top of the script if the sheet differs (`AGG1_DISTRICT`, `AGG1_MIN_BATTERY`, ranges): `nano ~/exam/2_spark/sensors_spark.py`.
+Before: edit constants at top of the script if the sheet differs (`AGG1_DISTRICT`, `AGG1_MIN_BATTERY`, ranges): `nano ~/exam/2_spark/spark_job.py`.
 ```bash
 VM$ cd ~/exam/2_spark
-VM$ spark-submit sensors_spark.py /user/vagrant/sensors > spark_log.txt 2>&1 ; echo "exit $?"
+VM$ spark-submit spark_job.py /user/vagrant/sensors > spark_log.txt 2>&1 ; echo "exit $?"
 VM$ grep -vE 'INFO|WARN' spark_log.txt | less        # sections "==== K2-x ====" with results
 VM$ hdfs dfs -ls /user/vagrant/sensors/spark_clean_parquet   # _SUCCESS + 1 part file
 ```
@@ -80,14 +80,14 @@ VM$ sleep 5; ss -ltn | grep ':9090'                  # Thrift port listening
 VM$ ~/venv/bin/python -c 'import happybase' 2>/dev/null && echo ok || {
       python3 -m venv ~/venv && ~/venv/bin/pip install happybase ; }   # offline: --no-index --find-links <wheels>
 VM$ cd ~/exam/3_hbase
-VM$ hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > sensors_sample.csv
-VM$ ~/venv/bin/python sensors_hbase.py sensors_sample.csv > hbase_log.txt 2>&1 ; echo "exit $?"
+VM$ hdfs dfs -cat '/user/vagrant/sensors/raw/*.csv' 2>/dev/null | head -300 > sample.csv
+VM$ ~/venv/bin/python hbase_job.py sample.csv > hbase_log.txt 2>&1 ; echo "exit $?"
 VM$ less hbase_log.txt
 VM$ grep "based on" hbase_log.txt                    # sensor used in K3-5/K3-6, e.g. S03
 VM$ echo "scan 'sensor_measurements', {ROWPREFIXFILTER => 'S03#'}" | hbase shell -n   # screenshot (K3-6)
 ```
 - Quotes around `'/…/*.csv'` are needed (HDFS glob, not shell glob).
-- No Python/pip at all → `hbase shell -n sensors_hbase.hb > hbase_shell_log.txt 2>&1` (static rows, sensor S07).
+- No Python/pip at all → `hbase shell -n hbase_job.hb > hbase_shell_log.txt 2>&1` (static rows, sensor S07).
 - Verified output: 12 rows inserted; battery<20 filter → 6 rows; new row from existing (S03…-new); prefix scan S03 → 2 rows.
 
 ## 7 · Stop + collect + zip
@@ -106,7 +106,7 @@ Upload zip to Teams/LeON. (Linux PC: `zip -r NAZWISKO_IMIE_NRINDEKSU.zip folder/
 Final folder:
 ```
 1_nifi/  commands.txt  template.xml  flow.json  canvas.png  hdfs_ls.png  avro_content.png
-2_spark/ sensors_spark.py  spark_log.txt
-3_hbase/ sensors_hbase.py  hbase_log.txt  sensors_sample.csv  hbase_shell.png
+2_spark/ spark_job.py  spark_log.txt
+3_hbase/ hbase_job.py  hbase_log.txt  sample.csv  hbase_shell.png
 README.md  (short: cleaning rules justification, rowkey/CF design – copy from README.md K2-3 / K3-1)
 ```

@@ -30,7 +30,7 @@ def is_valid(r):
         return False
 
 
-src = sys.argv[1] if len(sys.argv) > 1 else "sensors_sample.csv"
+src = sys.argv[1] if len(sys.argv) > 1 else "sample.csv"
 conn = happybase.Connection("localhost", 9090)
 
 print("\n=== K3-2 create or replace table ===")

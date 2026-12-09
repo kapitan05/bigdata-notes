@@ -108,7 +108,7 @@ Answers:
 6. scan 'sensor_measurements', {ROWPREFIXFILTER=>'S03#', COLUMNS=>['m:pm25']}
    scan 'sensor_measurements', {FILTER=>"SingleColumnValueFilter('d','district',=,'binary:Wola',true,true)"}
 ```
-(After exercises re-run `sensors_hbase.py` to restore the table – it recreates it.)
+(After exercises re-run `hbase_job.py` to restore the table – it recreates it.)
 
 ## 7. Gotchas
 - Forgot `b` → `TypeError`/nothing found: keys and columns must be bytes.

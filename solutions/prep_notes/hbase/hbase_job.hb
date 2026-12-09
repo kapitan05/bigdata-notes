@@ -1,5 +1,5 @@
 # HBase shell variant of task 3 (no Python needed)
-# run: hbase shell -n sensors_hbase.hb 2>&1 | tee hbase_shell_log.txt
+# run: hbase shell -n hbase_job.hb 2>&1 | tee hbase_shell_log.txt
 # rows = real generator output (sample_data/). Battery zero-padded (byte compare!).
 
 # K3-2 create or replace. -n mode stops at first error, so guard drop
