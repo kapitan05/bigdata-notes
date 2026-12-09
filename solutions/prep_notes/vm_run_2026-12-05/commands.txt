@@ -1,0 +1,408 @@
+    1  cdcdcd ~/.ssh
+    2  cd ~/.ssh
+    3  ls -lA
+    4  nano authorized_keys 
+    5  ls -lA
+    6  nano authorized_keys 
+    7  ls -lA
+    8  nano authorized_keys 
+    9  ls -lA
+   10  nano authorized_keys 
+   11  ls -lA
+   12  sudo apt update
+   13  sudo apt install virtualbox-guest-utils virtualbox-guest-x11
+   14  sudo reboot
+   15  pwd
+   16  cd ./.ssh/
+   17  nano authorized_keys 
+   18  exit
+   19  ls -lA
+   20  mkdir temp_dir
+   21  cd temp_dir/
+   22  nano scr.sh
+   23  chmod 774 scr 
+   24  chmod 774 scr.sh 
+   25  ls -lA
+   26  chmod 776 scr.sh 
+   27  ls -lA
+   28  ./scr.sh 
+   29  sudo ./scr.sh 
+   30  ps -p 1667 -f
+   31  sudo dpkg --configure -a
+   32  sudo apt upgrade
+   33  sudo ./scr.sh 
+   34  nano smoke-test.sh
+   35  chmod +x smoke-test.sh 
+   36  sudo ./smoke-test.sh 
+   37  sudo bigdata-start
+   38  sudo ./smoke-test.sh 
+   39  cd temp_dir/
+   40  sudp ./smoke-test.sh 
+   41  sudo ./smoke-test.sh 
+   42  cd temp_dir/
+   43  ./smoke-test-v3.sh 
+   44  cd temp_dir/
+   45  which bigdata-start
+   46  less /usr/local/sbin/bigdata-start
+   47  sudo bigdata-start
+   48  rm temp_dir/
+   49  rm -R temp_dir/
+   50  sudo bigdata-start
+   51  sudo bigdata-stop
+   52  sudo bigdata-start
+   53  echo "=== Hive processes ==="
+   54  jps | grep -E 'RunJar|Hive' || true
+   55  echo
+   56  echo "=== Ports ==="
+   57  ss -lntp | grep -E ':(9083|10000) ' || true
+   58  echo
+   59  echo "=== HiveServer2 log ==="
+   60  sudo tail -120 /var/log/hiveserver2.log
+   61  echo
+   62  echo "=== Metastore log ==="
+   63  sudo tail -40 /var/log/hive-metastore.log
+   64  pgrep -f 'HiveServer2'
+   65  sudo -u vagrant env   JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64   HADOOP_HOME=/usr/local/hadoop   HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop   HADOOP_MAPRED_HOME=/usr/local/hadoop   HIVE_HOME=/usr/local/hive   TEZ_HOME=/usr/local/tez   PATH="/usr/local/hive/bin:/usr/local/hadoop/bin:$PATH"   bash -c 'nohup /usr/local/hive/bin/hiveserver2 >>/tmp/hiveserver2-manual.log 2>&1 &'
+   66  sleep 20
+   67  ss -lnt | grep ':10000 ' || true
+   68  tail -80 /tmp/hiveserver2-manual.log
+   69  echo "Stopping stuck HiveServer2..."
+   70  sudo kill 7101
+   71  for i in {1..15}; do     if ! kill -0 7101 2>/dev/null; then         break;     fi;     sleep 1; done
+   72  if kill -0 7101 2>/dev/null; then     echo "HiveServer2 did not stop gracefully - killing";     sudo kill -9 7101; fi
+   73  sleep 2
+   74  echo "Starting clean HiveServer2..."
+   75  sudo -u vagrant env   JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64   HADOOP_HOME=/usr/local/hadoop   HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop   HADOOP_MAPRED_HOME=/usr/local/hadoop   HIVE_HOME=/usr/local/hive   TEZ_HOME=/usr/local/tez   PATH="/usr/local/hive/bin:/usr/local/hadoop/bin:$PATH"   bash -c 'nohup /usr/local/hive/bin/hiveserver2 >>/var/log/hiveserver2.log 2>&1 &'
+   76  echo "Waiting for :10000..."
+   77  for i in {1..60}; do     if ss -lnt | grep -q ':10000 '; then         echo "[OK] HiveServer2 :10000";         break;     fi;     sleep 2; done
+   78  ss -lnt | grep -E ':(9083|10000) ' || true
+   79  echo "Stopping stuck HiveServer2..."
+   80  sudo kill 7101
+   81  for i in {1..15}; do     if ! kill -0 7101 2>/dev/null; then         break;     fi;     sleep 1; done
+   82  if kill -0 7101 2>/dev/null; then     echo "HiveServer2 did not stop gracefully - killing";     sudo kill -9 7101; fi
+   83  sleep 2
+   84  echo "Starting clean HiveServer2..."
+   85  sudo -u vagrant env   JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64   HADOOP_HOME=/usr/local/hadoop   HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop   HADOOP_MAPRED_HOME=/usr/local/hadoop   HIVE_HOME=/usr/local/hive   TEZ_HOME=/usr/local/tez   PATH="/usr/local/hive/bin:/usr/local/hadoop/bin:$PATH"   bash -c 'nohup /usr/local/hive/bin/hiveserver2 >>/var/log/hiveserver2.log 2>&1 &'
+   86  echo "Waiting for :10000..."
+   87  for i in {1..60}; do     if ss -lnt | grep -q ':10000 '; then         echo "[OK] HiveServer2 :10000";         break;     fi;     sleep 2; done
+   88  ss -lnt | grep -E ':(9083|10000) ' || true
+   89  echo "===== HIVE PROCESSES ====="
+   90  pgrep -af 'HiveServer2|hiveserver2|hive-service' || true
+   91  echo
+   92  echo "===== PORTS ====="
+   93  ss -lntp | grep -E ':(9083|10000) ' || true
+   94  echo
+   95  echo "===== HIVESERVER2 LAST 150 LINES ====="
+   96  sudo tail -150 /var/log/hiveserver2.log
+   97  echo
+   98  echo "===== ERRORS ====="
+   99  sudo grep -Ei 'ERROR|Exception|Caused by|failed|refused|timeout|authorization|notification' /var/log/hiveserver2.log | tail -80
+  100  echo "===== HS2 PID ====="
+  101  ps -fp 8092
+  102  echo
+  103  echo "===== JAVA THREAD DUMP ====="
+  104  sudo -u vagrant /usr/lib/jvm/java-17-openjdk-amd64/bin/jstack 8092   > /tmp/hiveserver2-jstack.txt
+  105  grep -n -A35 -B5 '"main"' /tmp/hiveserver2-jstack.txt
+  106  echo
+  107  echo "===== WAITING / BLOCKED / METASTORE / HDFS ====="
+  108  grep -nEi 'WAITING|BLOCKED|metastore|notification|HiveServer2|SessionManager|FileSystem|DFSClient|Socket|Postgres|DataNucleus' /tmp/hiveserver2-jstack.txt | head -120
+  109  echo "===== POSTGRES ====="
+  110  sudo systemctl is-active postgresql
+  111  ss -lnt | grep ':5432 ' || true
+  112  echo
+  113  echo "===== HDFS ====="
+  114  hdfs dfs -ls / >/dev/null && echo "HDFS OK"
+  115  echo
+  116  echo "===== METASTORE ====="
+  117  ss -lnt | grep ':9083 '
+  118  echo
+  119  echo "===== MEMORY ====="
+  120  free -h
+  121  echo "===== HS2 FULL LOG AROUND CURRENT START ====="
+  122  sudo grep -n -E 'Starting HiveServer2|Unable to start|Error starting|ERROR|Exception|Caused by|Retrying|retry|failed|Failed' /var/log/hiveserver2.log | tail -120
+  123  echo
+  124  echo "===== HIVE CONFIG: RETRY / TRANSPORT / PORT ====="
+  125  grep -n -A2 -B1 -E 'hive.server2.max.start.attempts|hive.server2.thrift.port|hive.server2.transport.mode|hive.server2.thrift.bind.host|hive.server2.webui.port' /usr/local/hive/conf/hive-site.xml || true
+  126  echo
+  127  echo "===== ALL HIVE-RELATED PORTS ====="
+  128  ss -lntp | grep java || true
+  129  echo
+  130  echo "===== CHECK 10000 OWNER ====="
+  131  sudo lsof -nP -iTCP:10000 || true
+  132  echo
+  133  echo "===== HS2 PROCESS ====="
+  134  pgrep -af 'HiveServer2'
+  135  sudo kill 8092
+  136  sleep 5
+  137  pgrep -af 'HiveServer2' || echo "HS2 stopped"
+  138  ss -lnt | grep ':10000 ' || echo "10000 free"
+  139  sudo -u vagrant env   JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64   HADOOP_HOME=/usr/local/hadoop   HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop   HADOOP_MAPRED_HOME=/usr/local/hadoop   HIVE_HOME=/usr/local/hive   TEZ_HOME=/usr/local/tez   PATH="/usr/local/hive/bin:/usr/local/hadoop/bin:/usr/bin:/bin"   HIVE_ROOT_LOGGER=DEBUG,console   /usr/local/hive/bin/hiveserver2   --hiveconf hive.root.logger=DEBUG,console
+  140  sudo -u vagrant env   JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64   HADOOP_HOME=/usr/local/hadoop   HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop   HADOOP_MAPRED_HOME=/usr/local/hadoop   HIVE_HOME=/usr/local/hive   TEZ_HOME=/usr/local/tez   PATH="/usr/local/hive/bin:/usr/local/hadoop/bin:/usr/bin:/bin"   HADOOP_CLIENT_OPTS="-Dhive.root.logger=DEBUG,console"   /usr/local/hive/bin/hiveserver2
+  141  PID=$(pgrep -f 'org.apache.hive.service.server.HiveServer2' | head -1)
+  142  echo "PID=$PID"
+  143  echo
+  144  echo "===== PORT 10000 ====="
+  145  ss -lntp | grep ':10000 ' || echo "10000 DOWN"
+  146  echo
+  147  echo "===== PROCESS FILES / LOGS ====="
+  148  sudo lsof -p "$PID" 2>/dev/null |   grep -Ei '\.log|hive|tmp' | tail -50
+  149  echo
+  150  echo "===== ALL HIVE LOG FILES ====="
+  151  find /tmp /var/log /usr/local/hive -maxdepth 4   -type f   \( -name '*hive*.log' -o -name '*hiveserver*.log' \)   -printf '%TY-%Tm-%Td %TH:%TM:%TS %p\n' 2>/dev/null |   sort -r | head -30
+  152  PID=$(pgrep -f 'org.apache.hive.service.server.HiveServer2' | head -1)
+  153  sudo -u vagrant   /usr/lib/jvm/java-17-openjdk-amd64/bin/jstack "$PID"   | sed -n '/"main"/,/^$/p'
+  154  PID=$(pgrep -f 'org.apache.hive.service.server.HiveServer2' | head -1)
+  155  echo "===== PID ====="
+  156  echo "$PID"
+  157  echo
+  158  echo "===== OPEN FILES ====="
+  159  sudo lsof -p "$PID" 2>/dev/null |   grep -Ei '\.(log|out|err)|hive' |   tail -100
+  160  echo
+  161  echo "===== RECENT LOG FILES ====="
+  162  sudo find /tmp /var/log /home/vagrant /usr/local/hive /usr/local/hadoop   -type f   \( -name '*.log' -o -name '*.out' -o -name '*.err' \)   -mmin -15   -printf '%TY-%Tm-%Td %TH:%TM:%TS %s %p\n' 2>/dev/null |   sort -r |   head -80
+  163  echo "===== HIVE LOG4J2 ====="
+  164  unzip -p /usr/local/hive/lib/hive-common-4.1.0.jar   hive-log4j2.properties 2>/dev/null |   sed -n '1,220p'
+  165  echo "===== REAL HS2 ERRORS ====="
+  166  grep -nEi 'ERROR|Exception|Caused by|Unable to|Failed|failure|BindException|RuntimeException|IllegalArgumentException' /tmp/vagrant/hive.log | tail -120
+  167  echo "===== LAST 250 LINES ====="
+  168  tail -250 /tmp/vagrant/hive.log
+  169  grep -nEi 'Error starting HiveServer2|Unable to start HiveServer2|HiveServer2.*failed|Caused by' /tmp/vagrant/hive.log | tail -40
+  170  hdfs dfsadmin -safemode get
+  171  hdfs dfsadmin -report
+  172  hdfs dfsadmin -safemode leave
+  173  hdfs dfsadmin -safemode get
+  174  hdfs dfs -mkdir -p /tmp/hive
+  175  hdfs dfs -ls /tmp/hive
+  176  pgrep -af 'HiveServer2' || echo "HS2 stopped"
+  177  sudo /usr/local/bin/bigdata-stop
+  178  sleep 3
+  179  sudo /usr/local/bin/bigdata-start
+  180  sudo sed -i   -e 's/seq 1 30/seq 1 15/'   -e 's/after 30 seconds/after 15 seconds/'   /usr/local/bin/bigdata-start
+  181  for i in $(seq 1 15); do echo "[WARN] HDFS is still in Safe Mode after 15 seconds"; 
+  182  grep -nE 'seq 1|Safe Mode after' /usr/local/bin/bigdata-start
+  183  hdfs fsck / -files -blocks -locations 2>&1 | grep -Ei -B5 -A10 'MISSING|CORRUPT'
+  184  hdfs fsck /
+  185  exit
+  186  hdfs dfsadmin -safemode get
+  187  hdfs dfsadmin -report | head -40
+  188  hdfs dfsadmin -safemode leave
+  189  watch -n 2 "ss -lnt | grep -E ':(9083|10000) ' || true"
+  190  which bigdata-start
+  191  nano /usr/local/bin/bigdata-start
+  192  sudo nano /usr/local/bin/bigdata-start
+  193  hdfs dfsadmin -safemode get
+  194  hdfs dfsadmin -report
+  195  sudo bigdata-start
+  196  sudo bigdata-stop
+  197  sudo bigdata-start
+  198  sudo nano /usr/local/bin/bigdata-start
+  199  sudo bigdata-start
+  200  sudo sed -i 's/"$LAB_USER"/"vagrant"/g' /usr/local/bin/bigdata-start
+  201  sudo bigdata-start
+  202  sudo sed -i 's/"$LAB_USER"/"vagrant"/g' /usr/local/bin/bigdata-start
+  203  sudo nano /usr/local/bin/bigdata-start
+  204  sudo bigdata-start
+  205  sudo cp /usr/local/bin/bigdata-start   /usr/local/bin/bigdata-start.before-safemode-fix
+  206  sudo nl -ba /usr/local/bin/bigdata-start | sed -n '40,85p'
+  207  sudo python3 - <<'PY'
+  208  from pathlib import Path
+  209  p = Path("/usr/local/bin/bigdata-start")
+  210  s = p.read_text()
+  211  old = '''echo "[WAIT] Waiting for HDFS to leave Safe Mode..."
+  212  for i in $(seq 1 90); do
+  213      if sudo -u "vagrant" \\
+  214          /usr/local/hadoop/bin/hdfs dfsadmin -safemode get 2>/dev/null |
+  215          grep -q 'Safe mode is OFF'; then
+  216          echo "[OK] HDFS Safe Mode is OFF"
+  217          break
+  218      fi
+  219      if [ "$i" -eq 90 ]; then
+  220          die "HDFS is still in Safe Mode after 90 seconds"
+  221      fi
+  222      sleep 1
+  223  done'''
+  224  new = '''echo "[WAIT] Waiting for HDFS to leave Safe Mode..."
+  225  HDFS_READY=0
+  226  for i in $(seq 1 30); do
+  227      if sudo -u "vagrant" /usr/local/hadoop/bin/hdfs dfsadmin -safemode get 2>/dev/null | grep -q 'Safe mode is OFF'; then
+  228          HDFS_READY=1
+  229          echo "[OK] HDFS Safe Mode is OFF"
+  230          break
+  231      fi
+  232      sleep 1
+  233  done
+  234  if [ "$HDFS_READY" -eq 0 ]; then
+  235      echo "[WARN] HDFS is still in Safe Mode after 30 seconds"
+  236      echo "[WARN] Forcing Safe Mode OFF on single-node lab VM"
+  237      sudo -u "vagrant" /usr/local/hadoop/bin/hdfs dfsadmin -safemode leave
+  238      sleep 2
+  239      if sudo -u "vagrant" /usr/local/hadoop/bin/hdfs dfsadmin -safemode get 2>/dev/null | grep -q 'Safe mode is OFF'; then
+  240          echo "[OK] HDFS Safe Mode forced OFF"
+  241      else
+  242          die "Unable to leave HDFS Safe Mode"
+  243      fi
+  244  fi
+  245  # Verify HDFS is actually writable before starting dependent services
+  246  TEST_DIR="/tmp/bigdata-start-health-$$"
+  247  if sudo -u "vagrant" /usr/local/hadoop/bin/hdfs dfs -mkdir "$TEST_DIR" 2>/dev/null; then
+  248      sudo -u "vagrant" /usr/local/hadoop/bin/hdfs dfs -rm -r -skipTrash "$TEST_DIR" >/dev/null 2>&1 || true
+  249      echo "[OK] HDFS is writable"
+  250  else
+  251      die "HDFS is not writable"
+  252  fi'''
+  253  if old not in s:
+  254      raise SystemExit("ERROR: expected HDFS block not found; file was NOT modified")
+  255  p.write_text(s.replace(old, new, 1))
+  256  print("OK: bigdata-start updated")
+  257  PY
+  258  sudo nl -ba /usr/local/bin/bigdata-start | sed -n '52,105p'
+  259  sudo bigdata-start
+  260  bigdata-status
+  261  hdfs dfs -rm -skipTrash /spark-events/application_1791245627462_0004
+  262  hdfs dfs -rm -r -skipTrash   /tmp/bigdata-smoke-vagrant-1791245975
+  263  hdfs fsck /
+  264  bigdata-stat
+  265  bigdata-smoke
+  266  sudo bigdata-stop
+  267  sudo bigdata-start
+  268  bigdata-status
+  269  sudo apt-get clean
+  270  sudo rm -rf /var/lib/apt/lists/*
+  271  sudo rm -rf /tmp/bigdata-smoke*
+  272  sudo rm -rf /tmp/spark-*
+  273  sudo rm -rf /tmp/hsperfdata_*
+  274  sudo journalctl --rotate
+  275  sudo journalctl --vacuum-time=1d
+  276  sudo reboot
+  277  bigdata-status
+  278  sudo shutdown -h now
+  279  hdfs fsck /
+  280  sudo rm -f /EMPTY
+  281  sync
+  282  df -h /
+  283  hdfs fsck /
+  284  sudo reboot 
+  285  hdfs fsck /
+  286  sudo /usr/local/bin/bigdata-start
+  287  bigdata-smoke
+  288  hdfs fsck /
+  289  bigdata-stop
+  290  sudo fstrim -av
+  291  sudo rm -rf /var/cache/bigdata-downloads
+  292  sudo rm -rf /opt/bigdata/hbase-2.6.7-wrong-hadoop2
+  293  sudo apt-get clean
+  294  sync
+  295  df -h /
+  296  sudo shutdown -h now
+  297  df -h /
+  298  sudo du -xhd1 / 2>/dev/null | sort -h
+  299  sudo du -xhd1 /opt /var /usr /home 2>/dev/null | sort -h
+  300  sudo du -sh   /opt/bigdata/*   /var/lib/bigdata/*   /var/log/*   /var/cache/*   2>/dev/null | sort -h
+  301  sudo rm -rf /var/cache/bigdata-downloads
+  302  sudo rm -rf /opt/bigdata/hbase-2.6.7-wrong-hadoop2
+  303  sudo apt-get clean
+  304  sync
+  305  df -h /
+  306  sudo du -sh /opt/bigdata /var/cache
+  307  beeline -u jdbc:hive2://localhost:10000/ -n vagrant
+  308  sudo bigdata-start
+  309  beeline -u jdbc:hive2://localhost:10000/ -n vagrant
+  310  clear
+  311  hdfs dfs -mkdir -p /user/vagrant
+  312  hdfs dfs -put -f ~/trams.csv /user/vagrant/
+  313  beeline -u jdbc:hive2://localhost:10000/ -n vagrant
+  314  hdfs dfs -ls /user/vagrant
+  315  hdfs dfs -mkdir -p /user/vagrant/test_static_part/department=IT
+  316  hdfs dfs -put ~/test_static_part.csv /user/vagrant/test_static_part/department=IT/
+  317  beeline -u jdbc:hive2://localhost:10000/ -n vagrant -f ~/script1.hql
+  318  beeline -u jdbc:hive2://localhost:10000/ -f script1.hql
+  319  SHOW DATABASES;
+  320  beeline -u jdbc:hive2://localhost:10000/ -n vagrant
+  321  beeline -e 'SELECT * FROM mm_teams LIMIT 5;' -u jdbc:hive2://localhost:10000/sql_saturday_demo
+  322  echo 'SELECT * FROM mm_teams LIMIT ${hivevar:ROW_LIMIT};' > ~/test_script.hql
+  323  beeline -u jdbc:hive2://localhost:10000/sql_saturday_demo -n vagrant --hivevar ROW_LIMIT=2 -f ~/test_script.hql
+  324  cat > ~/test_script.hql <<'EOF'
+  325  SET TEST_VAR='test';
+  326  SET hivevar:ROW_LIMIT=2;
+  327  SET;
+  328  SELECT * FROM mm_teams LIMIT ${hivevar:ROW_LIMIT};
+  329  EOF
+  330  cat > ~/test_script.hql <<'EOF'
+  331  SET TEST_VAR='test';
+  332  SET hivevar:ROW_LIMIT=2;
+  333  SET;
+  334  SELECT * FROM mm_teams LIMIT ${hivevar:ROW_LIMIT};
+  335  EOF
+  336  nano test_script.hql
+  337  beeline -u jdbc:hive2://localhost:10000/sql_saturday_demo -n vagrant -f ~/test_script.hql | grep -E "TEST_VAR|ROW_LIMIT"
+  338  ps aux | grep -i hive | grep -v grep
+  339  beeline -u jdbc:hive2://localhost:10000/sql_saturday_demo -n vagrant
+  340  wc -l ~/wifi_waw.csv
+  341  beeline -u jdbc:hive2://localhost:10000/sql_saturday_demo -n vagrant
+  342  hdfs dfs -ls /user/hive/warehouse/wifi_waw_db.db/wifi
+  343  hdfs dfs -cat /user/hive/warehouse/wifi_waw_db.db/wifi/wifi_waw.csv | head
+  344  exit
+  345  sudo bigdata-status
+  346  sudo bigdata-start
+  347  ssh -L 9443:localhost:9443 -L 8080:localhost:8080 vagrant@vl04.mini.pw.edu.pl
+  348  /exit
+  349  exit
+  350  clear
+  351  hdfs dfs -mkdir -p /user/vagrant/nifi_in /user/vagrant/nifi_out
+  352  mkdir -p ~/nifi/input ~/nifi/errors ~/nifi/twitter
+  353  cp ~/nifi/trams.csv ~/nifi/input/
+  354  ps -eo user,args | grep [o]rg.apache.nifi.NiFi | cut -c1-40
+  355  sudo bigdata-status
+  356  sudo bigdata-start
+  357  sudo bigdata-status
+  358  df -h /
+  359  ps -eo rss,comm,args --sort=-rss | grep java | head -15   | awk '{printf "%6.0f MB  %s\n", $1/1024, $NF}'
+  360  jps -l                     # Java services that are running
+  361  rss is the memory each process uses right now, in KB; the awk part converts it to MB.
+  362  /exit
+  363  exit
+  364  bigdata-status
+  365  exit
+  366  ss -ltn | grep -E ':(9443|9870|16010|8088)\b'
+  367  sudo bigdata-start
+  368  ss -ltn | grep -E ':(9443|9870|16010|8088)\b'
+  369  exit
+  370  clear
+  371  exit
+  372  clear
+  373  scp -o ProxyJump=mini -r ~/bigdata/notes vagrant@vl04.mini.pw.edu.pl:~/
+  374  clear
+  375  ls ~/notes
+  376  rm -rf ~/notes
+  377  ls ~/notes
+  378  ls ~/
+  379  clear
+  380  bigdata-status
+  381  hdfs dfsadmin -safemode get
+  382  mkdir -p ~/exam/{1_nifi,2_spark,3_hbase} && cd ~/exam
+  383  ls
+  384  cp ~/notes/solutions/prep_notes/sensor_generator . && chmod +x sensor_generator
+  385  ./sensor_generator &
+  386  ./sensor_generator status
+  387  ./sensor_generator status./sensor_generator status
+  388  ./sensor_generator status
+  389  ./sensor_generator &
+  390  clear
+  391  sleep 15; ls -la ~/sensor_input | head
+  392  cd ..
+  393  ls
+  394  cd sensor_input/
+  395  ls
+  396  cd ..
+  397  cd exam/
+  398  ls
+  399  ./sensor_generator pause
+  400  clear
+  401  head -3 ~/sensor_input/measurements_*.csv | head -8
+  402  clear
+  403  hdfs dfs -mkdir -p /user/vagrant/sensors/{raw,avro,parquet}
+  404  hdfs dfs -chmod -R 777 /user/vagrant/sensors
+  405  hdfs dfs -ls /user/vagrant/sensors
+  406  mkdir -p ~/nifi_errors
+  407  ls /usr/local/hadoop/etc/hadoop/core-site.xml /usr/local/hadoop/etc/hadoop/hdfs-site.xml
+  408  history > ~/exam/1_nifi/commands.txt.

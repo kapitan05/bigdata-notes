@@ -1,0 +1,273 @@
+26/12/05 15:58:36 WARN Utils: Your hostname, node resolves to a loopback address: 127.0.1.1; using 192.168.137.154 instead (on interface ens3)
+26/12/05 15:58:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/05 15:58:37 INFO SparkContext: Running Spark version 3.5.6
+26/12/05 15:58:37 INFO SparkContext: OS info Linux, 6.8.0-151-generic, amd64
+26/12/05 15:58:37 INFO SparkContext: Java version 17.0.21.1
+26/12/05 15:58:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 15:58:38 INFO ResourceUtils: ==============================================================
+26/12/05 15:58:38 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/05 15:58:38 INFO ResourceUtils: ==============================================================
+26/12/05 15:58:38 INFO SparkContext: Submitted application: sensors_analysis
+26/12/05 15:58:38 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/05 15:58:38 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/05 15:58:38 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/05 15:58:38 INFO SecurityManager: Changing view acls to: vagrant
+26/12/05 15:58:38 INFO SecurityManager: Changing modify acls to: vagrant
+26/12/05 15:58:38 INFO SecurityManager: Changing view acls groups to: 
+26/12/05 15:58:38 INFO SecurityManager: Changing modify acls groups to: 
+26/12/05 15:58:38 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: vagrant; groups with view permissions: EMPTY; users with modify permissions: vagrant; groups with modify permissions: EMPTY
+26/12/05 15:58:38 INFO Utils: Successfully started service 'sparkDriver' on port 40075.
+26/12/05 15:58:38 INFO SparkEnv: Registering MapOutputTracker
+26/12/05 15:58:38 INFO SparkEnv: Registering BlockManagerMaster
+26/12/05 15:58:38 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/05 15:58:38 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/05 15:58:38 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/05 15:58:38 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f3eaa592-2db3-4c79-a825-ed2883bd847d
+26/12/05 15:58:38 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/05 15:58:38 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/05 15:58:39 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/05 15:58:39 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/05 15:58:39 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+26/12/05 15:58:40 INFO Configuration: resource-types.xml not found
+26/12/05 15:58:40 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/05 15:58:40 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/05 15:58:40 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/05 15:58:40 INFO Client: Setting up container launch context for our AM
+26/12/05 15:58:40 INFO Client: Setting up the launch environment for our AM container
+26/12/05 15:58:40 INFO Client: Preparing resources for our AM container
+26/12/05 15:58:40 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+26/12/05 15:58:46 INFO Client: Uploading resource file:/tmp/spark-8230d47d-57ac-45f2-9b0b-56ec610b4aff/__spark_libs__14267056667497051073.zip -> hdfs://localhost:8020/user/vagrant/.sparkStaging/application_1796478830879_0001/__spark_libs__14267056667497051073.zip
+26/12/05 15:58:47 INFO Client: Uploading resource file:/opt/bigdata/spark-3.5.6-bin-hadoop3/python/lib/pyspark.zip -> hdfs://localhost:8020/user/vagrant/.sparkStaging/application_1796478830879_0001/pyspark.zip
+26/12/05 15:58:47 INFO Client: Uploading resource file:/opt/bigdata/spark-3.5.6-bin-hadoop3/python/lib/py4j-0.10.9.7-src.zip -> hdfs://localhost:8020/user/vagrant/.sparkStaging/application_1796478830879_0001/py4j-0.10.9.7-src.zip
+26/12/05 15:58:48 INFO Client: Uploading resource file:/tmp/spark-8230d47d-57ac-45f2-9b0b-56ec610b4aff/__spark_conf__6854826887785654556.zip -> hdfs://localhost:8020/user/vagrant/.sparkStaging/application_1796478830879_0001/__spark_conf__.zip
+26/12/05 15:58:48 INFO SecurityManager: Changing view acls to: vagrant
+26/12/05 15:58:48 INFO SecurityManager: Changing modify acls to: vagrant
+26/12/05 15:58:48 INFO SecurityManager: Changing view acls groups to: 
+26/12/05 15:58:48 INFO SecurityManager: Changing modify acls groups to: 
+26/12/05 15:58:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: vagrant; groups with view permissions: EMPTY; users with modify permissions: vagrant; groups with modify permissions: EMPTY
+26/12/05 15:58:48 INFO Client: Submitting application application_1796478830879_0001 to ResourceManager
+26/12/05 15:58:48 INFO YarnClientImpl: Submitted application application_1796478830879_0001
+26/12/05 15:58:49 INFO Client: Application report for application_1796478830879_0001 (state: ACCEPTED)
+26/12/05 15:58:49 INFO Client: 
+	 client token: N/A
+	 diagnostics: [Sat Dec 05 15:58:49 +0000 2026] Scheduler has assigned a container for AM, waiting for AM container to be launched
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796486328430
+	 final status: UNDEFINED
+	 tracking URL: http://node:8088/proxy/application_1796478830879_0001/
+	 user: vagrant
+26/12/05 15:59:01 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> node, PROXY_URI_BASES -> http://node:8088/proxy/application_1796478830879_0001), /proxy/application_1796478830879_0001
+26/12/05 15:59:01 INFO Client: Application report for application_1796478830879_0001 (state: RUNNING)
+26/12/05 15:59:01 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 192.168.137.154
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796486328430
+	 final status: UNDEFINED
+	 tracking URL: http://node:8088/proxy/application_1796478830879_0001/
+	 user: vagrant
+26/12/05 15:59:01 INFO YarnClientSchedulerBackend: Application application_1796478830879_0001 has started running.
+26/12/05 15:59:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43435.
+26/12/05 15:59:01 INFO NettyBlockTransferService: Server created on vl04.mini.pw.edu.pl:43435
+26/12/05 15:59:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/05 15:59:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vl04.mini.pw.edu.pl, 43435, None)
+26/12/05 15:59:01 INFO BlockManagerMasterEndpoint: Registering block manager vl04.mini.pw.edu.pl:43435 with 434.4 MiB RAM, BlockManagerId(driver, vl04.mini.pw.edu.pl, 43435, None)
+26/12/05 15:59:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vl04.mini.pw.edu.pl, 43435, None)
+26/12/05 15:59:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vl04.mini.pw.edu.pl, 43435, None)
+26/12/05 15:59:02 INFO SingleEventLogFileWriter: Logging events to hdfs://localhost:8020/spark-events/application_1796478830879_0001.inprogress
+26/12/05 15:59:02 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:02 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/05 15:59:08 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.137.154:54516) with ID 1,  ResourceProfileId 0
+26/12/05 15:59:08 INFO BlockManagerMasterEndpoint: Registering block manager node:42615 with 434.4 MiB RAM, BlockManagerId(1, node, 42615, None)
+26/12/05 15:59:09 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after waiting maxRegisteredResourcesWaitingTime: 30000000000(ns)
+
+==================== K2-1 LOAD ====================
+files loaded: 136
+
+==================== K2-2 SCHEMA + TYPES + COUNT ====================
+root
+ |-- event_id: string (nullable = true)
+ |-- sensor_id: string (nullable = true)
+ |-- timestamp: string (nullable = true)
+ |-- district: string (nullable = true)
+ |-- temperature: string (nullable = true)
+ |-- humidity: string (nullable = true)
+ |-- pm25: string (nullable = true)
+ |-- battery_level: string (nullable = true)
+ |-- file_origin: string (nullable = false)
+
+root
+ |-- event_id: string (nullable = true)
+ |-- sensor_id: string (nullable = true)
+ |-- timestamp: timestamp (nullable = true)
+ |-- district: string (nullable = true)
+ |-- temperature: double (nullable = true)
+ |-- humidity: double (nullable = true)
+ |-- pm25: double (nullable = true)
+ |-- battery_level: integer (nullable = true)
+ |-- file_origin: string (nullable = false)
+
++-------------------------------+---------+-------------------+--------+-----------+--------+-----+-------------+--------------------------------------------------------------------------------------+
+|event_id                       |sensor_id|timestamp          |district|temperature|humidity|pm25 |battery_level|file_origin                                                                           |
++-------------------------------+---------+-------------------+--------+-----------+--------+-----+-------------+--------------------------------------------------------------------------------------+
+|1796485884-597467298-18504-50-0|S08      |2026-12-05 15:55:29|Wawer   |999.0      |70.2    |59.8 |14           |hdfs://localhost:8020/user/vagrant/sensors/raw/measurements_20261205_165124_000050.csv|
+|1796485884-597467298-18504-50-1|S10      |2026-12-05 15:55:29|Ochota  |25.9       |26.8    |140.9|56           |hdfs://localhost:8020/user/vagrant/sensors/raw/measurements_20261205_165124_000050.csv|
+|1796485884-597467298-18504-50-2|S12      |2026-12-05 15:55:29|Wola    |1.7        |85.0    |99.7 |78           |hdfs://localhost:8020/user/vagrant/sensors/raw/measurements_20261205_165124_000050.csv|
+|1796485884-597467298-18504-50-3|S06      |2026-12-05 15:55:29|Bemowo  |-7.0       |26.8    |93.5 |69           |hdfs://localhost:8020/user/vagrant/sensors/raw/measurements_20261205_165124_000050.csv|
+|1796485884-597467298-18504-50-4|S14      |2026-12-05 15:55:29|Ursynow |21.1       |71.6    |44.2 |7            |hdfs://localhost:8020/user/vagrant/sensors/raw/measurements_20261205_165124_000050.csv|
++-------------------------------+---------+-------------------+--------+-----------+--------+-----+-------------+--------------------------------------------------------------------------------------+
+only showing top 5 rows
+
+records (raw): 40959
+
+==================== K2-3 DEDUP + FILTER ====================
+after dedup on event_id: 40959 | removed: 0
+invalid records: 4034
++--------------------------------+-----------+--------+----+-------------+
+|event_id                        |temperature|humidity|pm25|battery_level|
++--------------------------------+-----------+--------+----+-------------+
+|1796479827-016335300-14968-1-1  |18.3       |63.2    |-5.0|28           |
+|1796479827-016335300-14968-1-158|NULL       |92.5    |51.6|28           |
+|1796479827-016335300-14968-1-18 |8.2        |45.2    |-5.0|88           |
+|1796479827-016335300-14968-1-182|19.6       |84.5    |NULL|8            |
+|1796479827-016335300-14968-1-183|-0.1       |-15.0   |52.5|12           |
+|1796479827-016335300-14968-1-197|999.0      |27.1    |15.5|35           |
+|1796479827-016335300-14968-1-236|30.6       |31.2    |-5.0|15           |
+|1796479827-016335300-14968-1-239|-2.5       |-15.0   |20.9|57           |
+|1796479827-016335300-14968-1-300|999.0      |49.1    |1.7 |62           |
+|1796479827-016335300-14968-1-302|29.9       |23.3    |16.9|150          |
++--------------------------------+-----------+--------+----+-------------+
+only showing top 10 rows
+
+records after cleaning: 36925
+
+==================== K2-4 SAVE PARQUET ====================
+saved to /user/vagrant/sensors/spark_clean_parquet
+
+==================== K2-5 AGG1 MAX PM25 ====================
+max pm25 in Mokotow, battery >= 20%:
++--------+
+|max_pm25|
++--------+
+|   150.0|
++--------+
+
+
+==================== K2-6 AGG2 GROUP BY district, sensor, hour ====================
++--------+---------+-------------------+--------------+--------+------------+--------+-----------+
+|district|sensor_id|hour               |n_measurements|avg_temp|avg_humidity|max_pm25|min_battery|
++--------+---------+-------------------+--------------+--------+------------+--------+-----------+
+|Bemowo  |S06      |2026-12-05 14:00:00|557           |11.96   |57.15       |149.9   |0          |
+|Bemowo  |S06      |2026-12-05 15:00:00|1225          |11.82   |57.62       |150.0   |0          |
+|Bemowo  |S16      |2026-12-05 14:00:00|609           |12.46   |57.09       |150.0   |0          |
+|Bemowo  |S16      |2026-12-05 15:00:00|1282          |12.09   |58.42       |149.9   |0          |
+|Bielany |S05      |2026-12-05 14:00:00|585           |12.25   |56.84       |149.7   |0          |
+|Bielany |S05      |2026-12-05 15:00:00|1241          |12.33   |58.07       |150.0   |0          |
+|Bielany |S15      |2026-12-05 14:00:00|603           |12.78   |57.46       |149.9   |0          |
+|Bielany |S15      |2026-12-05 15:00:00|1212          |12.32   |57.89       |149.9   |0          |
+|Mokotow |S01      |2026-12-05 14:00:00|601           |12.92   |57.77       |149.8   |0          |
+|Mokotow |S01      |2026-12-05 15:00:00|1268          |12.97   |57.14       |150.0   |0          |
+|Mokotow |S11      |2026-12-05 14:00:00|621           |13.04   |57.61       |149.3   |0          |
+|Mokotow |S11      |2026-12-05 15:00:00|1273          |12.55   |59.05       |149.7   |0          |
+|Ochota  |S10      |2026-12-05 14:00:00|613           |12.77   |57.91       |150.0   |0          |
+|Ochota  |S10      |2026-12-05 15:00:00|1252          |11.39   |57.81       |150.0   |0          |
+|Ochota  |S20      |2026-12-05 14:00:00|589           |12.71   |57.04       |149.9   |0          |
+|Ochota  |S20      |2026-12-05 15:00:00|1297          |13.11   |58.81       |150.0   |0          |
+|Praga   |S03      |2026-12-05 14:00:00|602           |13.04   |56.71       |149.7   |0          |
+|Praga   |S03      |2026-12-05 15:00:00|1228          |12.61   |58.37       |149.9   |0          |
+|Praga   |S13      |2026-12-05 14:00:00|603           |12.86   |57.99       |149.6   |0          |
+|Praga   |S13      |2026-12-05 15:00:00|1191          |12.57   |57.1        |149.8   |0          |
+|Remberów|S09      |2026-12-05 14:00:00|611           |12.79   |57.92       |150.0   |0          |
+|Remberów|S09      |2026-12-05 15:00:00|1289          |11.6    |57.35       |150.0   |0          |
+|Remberów|S19      |2026-12-05 14:00:00|606           |13.95   |56.78       |149.9   |0          |
+|Remberów|S19      |2026-12-05 15:00:00|1265          |12.55   |57.2        |149.9   |0          |
+|Targówek|S07      |2026-12-05 14:00:00|672           |12.77   |57.15       |150.0   |0          |
+|Targówek|S07      |2026-12-05 15:00:00|1203          |12.51   |57.13       |149.9   |0          |
+|Targówek|S17      |2026-12-05 14:00:00|600           |13.42   |56.8        |149.8   |0          |
+|Targówek|S17      |2026-12-05 15:00:00|1265          |12.81   |58.14       |149.9   |0          |
+|Ursynow |S04      |2026-12-05 14:00:00|603           |12.26   |57.86       |150.0   |0          |
+|Ursynow |S04      |2026-12-05 15:00:00|1207          |12.19   |56.98       |149.9   |0          |
+|Ursynow |S14      |2026-12-05 14:00:00|627           |12.53   |58.51       |150.0   |0          |
+|Ursynow |S14      |2026-12-05 15:00:00|1225          |12.65   |57.85       |150.0   |0          |
+|Wawer   |S08      |2026-12-05 14:00:00|590           |11.98   |56.06       |150.0   |0          |
+|Wawer   |S08      |2026-12-05 15:00:00|1284          |12.71   |57.48       |149.8   |0          |
+|Wawer   |S18      |2026-12-05 14:00:00|595           |13.11   |57.96       |149.7   |0          |
+|Wawer   |S18      |2026-12-05 15:00:00|1179          |12.12   |56.63       |150.0   |0          |
+|Wola    |S02      |2026-12-05 14:00:00|584           |12.1    |58.0        |149.8   |0          |
+|Wola    |S02      |2026-12-05 15:00:00|1231          |12.57   |56.2        |149.9   |0          |
+|Wola    |S12      |2026-12-05 14:00:00|628           |11.57   |58.7        |149.2   |0          |
+|Wola    |S12      |2026-12-05 15:00:00|1209          |12.87   |58.32       |150.0   |0          |
++--------+---------+-------------------+--------------+--------+------------+--------+-----------+
+
+
+==================== K2-7 VIEWS ====================
++---------+----------------+-----------+
+|namespace|       tableName|isTemporary|
++---------+----------------+-----------+
+|         |sensors_agg_view|       true|
+|         |    sensors_view|       true|
++---------+----------------+-----------+
+
+
+==================== K2-8 AGG3 (SQL on view) ====================
++--------+------+--------+--------+-------------+
+|district|n_rows|avg_pm25|max_pm25|n_smog_alerts|
++--------+------+--------+--------+-------------+
+|Wawer   |3648  |76.54   |150.0   |1874         |
+|Ursynow |3662  |76.07   |150.0   |1852         |
+|Wola    |3652  |75.65   |150.0   |1850         |
+|Targówek|3740  |75.42   |150.0   |1913         |
+|Bemowo  |3673  |75.17   |150.0   |1845         |
+|Mokotow |3763  |75.09   |150.0   |1862         |
+|Bielany |3641  |74.86   |150.0   |1795         |
+|Praga   |3624  |74.84   |149.9   |1792         |
+|Ochota  |3751  |74.77   |150.0   |1895         |
+|Remberów|3771  |74.43   |150.0   |1869         |
++--------+------+--------+--------+-------------+
+
++--------+--------+------+
+|district|n_groups|n_rows|
++--------+--------+------+
+|Bemowo  |4       |3673  |
+|Bielany |4       |3641  |
+|Mokotow |4       |3763  |
+|Ochota  |4       |3751  |
+|Praga   |4       |3624  |
+|Remberów|4       |3771  |
+|Targówek|4       |3740  |
+|Ursynow |4       |3662  |
+|Wawer   |4       |3648  |
+|Wola    |4       |3652  |
++--------+--------+------+
+

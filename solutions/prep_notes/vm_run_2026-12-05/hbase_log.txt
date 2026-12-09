@@ -1,0 +1,42 @@
+
+=============== K3-2 CREATE OR REPLACE TABLE ===============
+tables: ['sensor_measurements', 'smoke_hbase']
+
+=============== K3-3 INSERT 12 VALID ROWS from sensors_sample.csv ===============
+inserted: 12
+
+=============== K3-4a FULL SCAN ===============
+S01#2026-12-05 14:10:27#1796479827-016335300-14968-1-2 | d:battery_level=047  d:district=Mokotow  d:event_id=1796479827-016335300-14968-1-2  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=42.6  m:pm25=77.2  m:temperature=6.3
+S02#2026-12-05 14:10:27#1796479827-016335300-14968-1-8 | d:battery_level=064  d:district=Wola  d:event_id=1796479827-016335300-14968-1-8  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=57.7  m:pm25=118.5  m:temperature=-9.1
+S03#2026-12-05 14:10:27#1796479827-016335300-14968-1-21 | d:battery_level=017  d:district=Praga  d:event_id=1796479827-016335300-14968-1-21  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=82.3  m:pm25=129.9  m:temperature=8.2
+S09#2026-12-05 14:10:27#1796479827-016335300-14968-1-25 | d:battery_level=019  d:district=Remberów  d:event_id=1796479827-016335300-14968-1-25  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=36.4  m:pm25=119.0  m:temperature=9.0
+S10#2026-12-05 14:10:27#1796479827-016335300-14968-1-0 | d:battery_level=009  d:district=Ochota  d:event_id=1796479827-016335300-14968-1-0  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=42.9  m:pm25=92.9  m:temperature=-5.4
+S12#2026-12-05 14:10:27#1796479827-016335300-14968-1-5 | d:battery_level=094  d:district=Wola  d:event_id=1796479827-016335300-14968-1-5  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=72.9  m:pm25=52.2  m:temperature=33.6
+S14#2026-12-05 14:10:27#1796479827-016335300-14968-1-11 | d:battery_level=009  d:district=Ursynow  d:event_id=1796479827-016335300-14968-1-11  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=24.4  m:pm25=19.2  m:temperature=1.3
+S15#2026-12-05 14:10:27#1796479827-016335300-14968-1-4 | d:battery_level=075  d:district=Bielany  d:event_id=1796479827-016335300-14968-1-4  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=88.6  m:pm25=1.0  m:temperature=16.8
+S16#2026-12-05 14:10:27#1796479827-016335300-14968-1-3 | d:battery_level=045  d:district=Bemowo  d:event_id=1796479827-016335300-14968-1-3  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=43.8  m:pm25=146.0  m:temperature=12.5
+S17#2026-12-05 14:10:27#1796479827-016335300-14968-1-17 | d:battery_level=005  d:district=Targówek  d:event_id=1796479827-016335300-14968-1-17  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=48.7  m:pm25=88.5  m:temperature=23.2
+S17#2026-12-05 14:10:27#1796479827-016335300-14968-1-7 | d:battery_level=019  d:district=Targówek  d:event_id=1796479827-016335300-14968-1-7  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=30.7  m:pm25=8.9  m:temperature=-0.8
+S18#2026-12-05 14:10:27#1796479827-016335300-14968-1-6 | d:battery_level=039  d:district=Wawer  d:event_id=1796479827-016335300-14968-1-6  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=82.2  m:pm25=4.9  m:temperature=12.9
+-> 12 row(s)
+
+=============== K3-4b FILTER battery_level < 20 ===============
+filter: SingleColumnValueFilter('d', 'battery_level', <, 'binary:020', true, true)
+S03#2026-12-05 14:10:27#1796479827-016335300-14968-1-21 | d:battery_level=017  d:district=Praga  d:event_id=1796479827-016335300-14968-1-21  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=82.3  m:pm25=129.9  m:temperature=8.2
+S09#2026-12-05 14:10:27#1796479827-016335300-14968-1-25 | d:battery_level=019  d:district=Remberów  d:event_id=1796479827-016335300-14968-1-25  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=36.4  m:pm25=119.0  m:temperature=9.0
+S10#2026-12-05 14:10:27#1796479827-016335300-14968-1-0 | d:battery_level=009  d:district=Ochota  d:event_id=1796479827-016335300-14968-1-0  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=42.9  m:pm25=92.9  m:temperature=-5.4
+S14#2026-12-05 14:10:27#1796479827-016335300-14968-1-11 | d:battery_level=009  d:district=Ursynow  d:event_id=1796479827-016335300-14968-1-11  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=24.4  m:pm25=19.2  m:temperature=1.3
+S17#2026-12-05 14:10:27#1796479827-016335300-14968-1-17 | d:battery_level=005  d:district=Targówek  d:event_id=1796479827-016335300-14968-1-17  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=48.7  m:pm25=88.5  m:temperature=23.2
+S17#2026-12-05 14:10:27#1796479827-016335300-14968-1-7 | d:battery_level=019  d:district=Targówek  d:event_id=1796479827-016335300-14968-1-7  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=30.7  m:pm25=8.9  m:temperature=-0.8
+-> 6 row(s)
+
+=============== K3-5 NEW MEASUREMENT FROM EXISTING ROW ===============
+based on : S03#2026-12-05 14:10:27#1796479827-016335300-14968-1-21
+new row  : S03#2026-12-05 16:01:44#1796479827-016335300-14968-1-21-new
+S03#2026-12-05 16:01:44#1796479827-016335300-14968-1-21-new | d:battery_level=016  d:district=Praga  d:event_id=1796479827-016335300-14968-1-21-new  d:file_origin=derived_by_hbase_app  d:timestamp=2026-12-05 16:01:44  m:humidity=82.3  m:pm25=142.9  m:temperature=8.2
+-> 1 row(s)
+
+=============== K3-6 ALL ROWS OF SENSOR S03 (row_prefix) ===============
+S03#2026-12-05 14:10:27#1796479827-016335300-14968-1-21 | d:battery_level=017  d:district=Praga  d:event_id=1796479827-016335300-14968-1-21  d:file_origin=sensors_sample.csv  d:timestamp=2026-12-05 14:10:27  m:humidity=82.3  m:pm25=129.9  m:temperature=8.2
+S03#2026-12-05 16:01:44#1796479827-016335300-14968-1-21-new | d:battery_level=016  d:district=Praga  d:event_id=1796479827-016335300-14968-1-21-new  d:file_origin=derived_by_hbase_app  d:timestamp=2026-12-05 16:01:44  m:humidity=82.3  m:pm25=142.9  m:temperature=8.2
+-> 2 row(s)
