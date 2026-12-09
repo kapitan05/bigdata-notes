@@ -9,6 +9,7 @@
 | `04_hbase_cheatsheet.md` | shell + HappyBase + typical operations |
 | `06_nifi_processor_mapping.md` | **sheet phrase → processor → property → why**; relationships; 2026 criteria mapping |
 | `07_happybase_lesson.md` | **HappyBase lesson**: data model, each call ↔ shell, filter syntax, sheet-phrase patterns, exercises |
+| `08_my_walkthrough.md` | **My walkthrough**: connect → NiFi Flow 1/2 click-by-click → Spark → HBase |
 | `05_hive_cheatsheet.md` | beeline, HQL (2024 retake) |
 | `10_theory.md` | concise theory: HDFS, small files, formats, NiFi, Spark, Hive, HBase, Kafka |
 | `20_past_tasks_overview.md` | what repeats 2020–2026 |
